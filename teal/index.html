@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>محمد عتيبة | سوووبر دكتور، تسويق للعيادات</title>
 <meta name="description" content="بساعد الدكاترة يملوا مواعيد عياداتهم بتسويق مدروس وبميزانية معقولة. برنامج سوووبر دكتور: 3 شهور بودكاست وسوشيال ميديا وظهور إعلامي.">
+<link rel="icon" type="image/svg+xml" href="assets/etiba-avatar.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700&family=Aref+Ruqaa:wght@400;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#F2F6F4;
@@ -203,44 +204,50 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   html{scroll-behavior:auto}
   .js .rx-lines div,.js .rx-sign .sig,.js .stamp{animation:none;clip-path:none;opacity:.88}
 }
-/* agreed palette: dark teal + magenta */
-:root{--paper:#081311;--sheet:#0F1D1B;--ink:#FAFAFA;--ink-2:#CFE0DC;--teal:#14A593;--rule:#223A36;--stamp:#E05AA3;--muted:#8FA8A3;--teal-l:#3FD3BD}
-a{color:var(--teal-l)}
-.top{background:rgba(8,19,17,.92)}
-.name small{color:var(--muted)}
-.top nav a{color:var(--muted)}
-.btn-main:hover{background:#0D7A6D}
-.link{color:var(--ink)}
-.hero .lede,.intro p,.problems p,.steps p,.about p,details p,.contact .intro-text p,.form-card .hint,.q-count,.result p,.field label,.loss span,.about figcaption,.about .facts div span,footer,form label{color:var(--ink-2)}
-.problems h3{color:var(--ink)}
-.steps li:before{color:var(--teal-l)}
-/* the prescription stays paper */
-.rx{background:#ECF5F3;color:#10302B;border-color:#ECF5F3;box-shadow:0 24px 60px -20px rgba(0,0,0,.7)}
-.rx-head{border-bottom-color:#10302B}
-.rx-head span,.rx-lines em,.rx .muted{color:#3E5A55}
-.rx-sym{color:#0D7A6D}
-/* program */
-.program{background:#06231F;border-top:1px solid var(--rule)}
-.podcast{background:#0F2E2A}
-.wave i{background:var(--teal-l)}
-.incl li{border-bottom-color:#1C3D37}
-.months,.months div{border-color:#1C3D37}
-.program .btn-main{background:var(--teal-l);color:#081311}
-.program .btn-main:hover{background:#9AF5E6}
-/* tools & forms */
-.form-card,form{background:var(--sheet);border-color:var(--rule)}
-.q-btns button{background:#081311;color:var(--ink);border-color:var(--rule)}
-.q-btns .yes{background:var(--teal);border-color:var(--teal);color:#fff}
-.score{color:var(--teal-l)}
-.loss{border-top-color:var(--ink)}
-input[type=range]{accent-color:var(--teal-l)}
-form input,form select{background:#081311;color:var(--ink);border-color:var(--rule)}
-form input::placeholder{color:#5F7672}
-.msg{background:#081311;color:var(--ink-2)}
-.err{color:#F08CC4}
-summary:after{color:var(--stamp)}
-.about .facts div b{color:var(--ink)}
-
+/* approved identity: business with عتيبه (teal-700, teal-500, mint, ink, one magenta dot; Alexandria + Caveat) */
+:root{--paper:#FFFFFF;--sheet:#FFFFFF;--mint:#E3F4F0;--ink:#0A2F2B;--ink-2:#4A6B66;--muted:#4A6B66;--teal:#0D7A6D;--teal-5:#14A593;--teal-l:#0D7A6D;--rule:#CFE5E0;--stamp:#E05AA3;--body:'Alexandria','Noto Sans Arabic',system-ui,sans-serif}
+body{font-size:17px;line-height:1.9}
+h1,h2{color:var(--teal)}
+h2{font-size:clamp(26px,3vw,36px)}
+.hero h1{font-size:clamp(32px,4.2vw,50px);line-height:1.35;letter-spacing:0}
+.btn,.q-btns button,form input,form select{font-family:var(--body)}
+.btn-main:hover{background:#0A6458}
+.top{position:static;background:#fff;border-bottom:1px solid var(--rule)}
+.top .wrap{height:auto;padding-top:14px;padding-bottom:14px}
+.name{display:block;line-height:0}
+.name img{width:280px;height:auto}
+.hero{background:var(--mint)}
+.hero .lede{font-size:19px}
+.knot{position:relative;width:170px;height:8px;border-radius:8px;background:var(--teal);margin:26px 26px 0 0;transform-origin:right center}
+.knot:after{content:"";position:absolute;left:-34px;top:-14px;width:36px;height:36px;border-radius:50%;border:8px solid var(--teal);background:var(--mint);box-sizing:border-box}
+.js .knot{animation:knot 1s cubic-bezier(.6,.1,.3,1) .2s both}
+@keyframes knot{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.rx-lines,.rx-sign .sig{color:var(--teal)}
+.stamp{border-color:var(--teal-5);color:var(--teal-5)}
+#how,#clients,#check,#contact{background:var(--mint)}
+.steps li,.steps li:last-child{border-color:#B9DAD3}
+.en{font:700 30px/1.1 'Caveat','Segoe Script',cursive;direction:ltr;text-align:right;color:#8FE3D4;margin-bottom:6px}
+.program{background:var(--teal);color:#fff;border-top:0}
+.program h2{color:#fff}
+.program .intro p{color:var(--mint)}
+.podcast{background:#fff}
+.podcast h3{color:var(--teal)}
+.podcast p,.podcast ul{color:var(--ink-2)}
+.wave i{background:var(--teal-5)}
+.incl li{border-bottom-color:rgba(255,255,255,.3)}
+.incl span,.months span{color:var(--mint)}
+.months,.months div{border-color:rgba(255,255,255,.3)}
+.program .btn-main{background:#fff;color:var(--teal)}
+.program .btn-main:hover{background:var(--mint)}
+.q-btns button{background:#fff}
+.msg{background:var(--mint)}
+summary:after{color:var(--teal)}
+footer{background:var(--teal);color:var(--mint);border-top:0}
+footer .wrap{align-items:center}
+footer a{color:#fff}
+footer img{width:280px;height:auto}
+@media (max-width:900px){.top .btn-small{display:none}.top .wrap{justify-content:center}}
+@media (prefers-reduced-motion:reduce){.js .knot{animation:none}}
 /* clients */
 .logos{margin:48px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
 .logos li{background:#fff;border-radius:14px;height:116px;display:grid;place-items:center;padding:16px}
@@ -248,9 +255,9 @@ summary:after{color:var(--stamp)}
 .logos .round img{border-radius:50%}
 .also{margin-top:18px;color:var(--ink-2);font-size:16px}
 .cases{margin-top:64px}
-.case{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:48px 0;border-top:1px solid var(--rule)}
+.case{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:48px 0;border-top:1px solid #B9DAD3}
 .case:last-child{padding-bottom:0}
-.case .kind{font-size:15px;font-weight:600;color:var(--stamp)}
+.case .kind{font-size:15px;font-weight:500;color:var(--ink-2)}
 .case h3{font-size:28px;margin:4px 0 18px}
 .nums{display:flex;flex-wrap:wrap;gap:22px 40px;margin-bottom:18px}
 .nums b{display:block;font-size:30px;line-height:1.25;color:var(--teal-l)}
@@ -260,20 +267,21 @@ summary:after{color:var(--stamp)}
 .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .shots.four{grid-template-columns:repeat(4,1fr)}
 .shots img,.case .wide{border-radius:10px;width:100%}
-.logo-tile{background:#E3E3E3;border-radius:12px;display:grid;place-items:center;padding:36px}
+.logo-tile{background:#fff;border-radius:12px;display:grid;place-items:center;padding:36px}
 .logo-tile img{max-height:240px;width:auto}
 .case.stack{grid-template-columns:1fr;gap:28px}
 /* packages */
 .packs{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
-.pack{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:30px;display:flex;flex-direction:column}
+.pack{background:var(--mint);border:1px solid var(--mint);border-radius:14px;padding:30px;display:flex;flex-direction:column}
 .pack .for{font-size:15px;color:var(--muted)}
 .pack h3{font-size:26px}
 .pack ul{list-style:none;margin:18px 0 24px;padding:0}
-.pack li{padding:10px 0;border-top:1px solid var(--rule);color:var(--ink-2)}
+.pack li{padding:10px 0;border-top:1px solid #B9DAD3;color:var(--ink-2)}
 .pack li b{color:var(--ink)}
 .pack .price{margin-top:auto;font-size:32px;font-weight:700;line-height:1.2;color:var(--teal-l)}
 .pack .price small{display:block;font-size:15px;font-weight:400;color:var(--muted)}
-.pack.top{background:#0D7A6D;border-color:var(--teal-l)}
+.pack.top{background:var(--teal);border-color:var(--teal);color:#fff}
+.pack.top li b{color:#fff}
 .pack.top .for,.pack.top .price small{color:#D5F1EC}
 .pack.top li{border-top-color:rgba(255,255,255,.22);color:#F1FBF9}
 .pack.top .price{color:#fff}
@@ -285,7 +293,7 @@ summary:after{color:var(--stamp)}
 .all li:first-child{padding-top:0}
 .all li b{display:block;font-size:19px}
 .all li span{color:var(--ink-2);font-size:16px}
-.adnote{margin-top:40px;border-right:4px solid var(--stamp);background:var(--sheet);border-radius:10px;padding:22px 26px}
+.adnote{margin-top:40px;border-right:4px solid var(--teal);background:var(--mint);border-radius:10px;padding:22px 26px}
 .adnote b{display:block;font-size:19px;margin-bottom:4px}
 .adnote span{color:var(--ink-2)}
 /* scroll reveal */
@@ -308,7 +316,7 @@ summary:after{color:var(--stamp)}
 
 <header class="top" id="top">
   <div class="wrap">
-    <a class="name" href="#">محمد عتيبة <small>تسويق للعيادات</small></a>
+    <a class="name" href="#" aria-label="business with عتيبه، الصفحة الرئيسية"><img src="assets/etiba-logo-color.svg" alt="business with عتيبه" width="280" height="100"></a>
     <nav aria-label="أقسام الصفحة">
       <a href="#how">طريقة الشغل</a>
       <a href="#program">سوووبر دكتور</a>
@@ -326,6 +334,7 @@ summary:after{color:var(--stamp)}
   <div class="wrap">
     <div>
       <h1>عيادتك محتاجة تتشاف، مش بس تبقى شاطرة.</h1>
+      <div class="knot" aria-hidden="true"></div>
       <p class="lede">أنا محمد عتيبة. بشتغل مع دكاترة في مصر والسعودية وعُمان عشان يملوا مواعيدهم الفاضية، بتسويق مدروس وبميزانية معقولة.</p>
       <div class="actions">
         <a class="btn btn-main" href="#contact">احجز مكالمة 15 دقيقة</a>
@@ -385,7 +394,7 @@ summary:after{color:var(--stamp)}
 <section class="program" id="program">
   <div class="wrap">
     <div class="intro">
-      <h2>سوووبر دكتور: 3 شهور، وفريق واحد بيشتغل على اسمك</h2>
+      <div><p class="en" lang="en">from doctor to super doctor</p><h2>سوووبر دكتور: 3 شهور، وفريق واحد بيشتغل على اسمك</h2></div>
       <p>البرنامج مبني حوالين البودكاست. من الحلقة بيطلع محتوى كتير، وهو اللي بيخلّي المريض يحس إنه يعرفك قبل أول كشف.</p>
     </div>
     <div class="program-grid">
@@ -473,7 +482,7 @@ summary:after{color:var(--stamp)}
       </article>
 
       <article class="case rv">
-        <div class="logo-tile"><img src="assets/gohara2.jpg" alt="لوجو مستشفى الجوهرة" loading="lazy"></div>
+        <div class="logo-tile"><img src="assets/logo-gohara.png" alt="لوجو مستشفى الجوهرة" loading="lazy"></div>
         <div>
           <p class="kind">مستشفى · المنصورة</p>
           <h3>مستشفى الجوهرة</h3>
@@ -636,7 +645,7 @@ summary:after{color:var(--stamp)}
 
 <footer>
   <div class="wrap">
-    <span>محمد عتيبة، تسويق للعيادات</span>
+    <img src="assets/etiba-logo-white.svg" alt="business with عتيبه" width="280" height="100" loading="lazy">
     <a href="https://www.facebook.com/profile.php?id=61585452014440" target="_blank" rel="noopener">صفحة بيزنس مع عتيبة على فيسبوك</a>
   </div>
 </footer>
