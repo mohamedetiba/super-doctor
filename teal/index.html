@@ -240,6 +240,67 @@ form input::placeholder{color:#5F7672}
 .err{color:#F08CC4}
 summary:after{color:var(--stamp)}
 .about .facts div b{color:var(--ink)}
+
+/* clients */
+.logos{margin:48px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.logos li{background:#fff;border-radius:14px;height:116px;display:grid;place-items:center;padding:16px}
+.logos img{max-height:78px;max-width:78%;width:auto;object-fit:contain}
+.logos .round img{border-radius:50%}
+.also{margin-top:18px;color:var(--ink-2);font-size:16px}
+.cases{margin-top:64px}
+.case{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:48px 0;border-top:1px solid var(--rule)}
+.case:last-child{padding-bottom:0}
+.case .kind{font-size:15px;font-weight:600;color:var(--stamp)}
+.case h3{font-size:28px;margin:4px 0 18px}
+.nums{display:flex;flex-wrap:wrap;gap:22px 40px;margin-bottom:18px}
+.nums b{display:block;font-size:30px;line-height:1.25;color:var(--teal-l)}
+.nums span{font-size:15px;color:var(--ink-2)}
+.case p{color:var(--ink-2)}
+.case .src{font-size:14px;color:var(--muted);margin-top:12px}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.shots.four{grid-template-columns:repeat(4,1fr)}
+.shots img,.case .wide{border-radius:10px;width:100%}
+.logo-tile{background:#E3E3E3;border-radius:12px;display:grid;place-items:center;padding:36px}
+.logo-tile img{max-height:240px;width:auto}
+.case.stack{grid-template-columns:1fr;gap:28px}
+/* packages */
+.packs{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+.pack{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:30px;display:flex;flex-direction:column}
+.pack .for{font-size:15px;color:var(--muted)}
+.pack h3{font-size:26px}
+.pack ul{list-style:none;margin:18px 0 24px;padding:0}
+.pack li{padding:10px 0;border-top:1px solid var(--rule);color:var(--ink-2)}
+.pack li b{color:var(--ink)}
+.pack .price{margin-top:auto;font-size:32px;font-weight:700;line-height:1.2;color:var(--teal-l)}
+.pack .price small{display:block;font-size:15px;font-weight:400;color:var(--muted)}
+.pack.top{background:#0D7A6D;border-color:var(--teal-l)}
+.pack.top .for,.pack.top .price small{color:#D5F1EC}
+.pack.top li{border-top-color:rgba(255,255,255,.22);color:#F1FBF9}
+.pack.top .price{color:#fff}
+.all{margin-top:64px;display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:start}
+.all h3{font-size:26px}
+.all>div>p{color:var(--ink-2);margin-top:10px}
+.all ul{list-style:none;margin:0;padding:0}
+.all li{padding:16px 0;border-bottom:1px solid var(--rule)}
+.all li:first-child{padding-top:0}
+.all li b{display:block;font-size:19px}
+.all li span{color:var(--ink-2);font-size:16px}
+.adnote{margin-top:40px;border-right:4px solid var(--stamp);background:var(--sheet);border-radius:10px;padding:22px 26px}
+.adnote b{display:block;font-size:19px;margin-bottom:4px}
+.adnote span{color:var(--ink-2)}
+/* scroll reveal */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+@media (max-width:900px){
+  .logos{grid-template-columns:repeat(2,1fr);gap:12px}
+  .logos li{height:96px}
+  .case,.all{grid-template-columns:1fr;gap:26px}
+  .case{padding:36px 0}
+  .shots.four{grid-template-columns:repeat(2,1fr)}
+  .packs{grid-template-columns:1fr}
+  .nums b{font-size:26px}
+}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -251,6 +312,8 @@ summary:after{color:var(--stamp)}
     <nav aria-label="أقسام الصفحة">
       <a href="#how">طريقة الشغل</a>
       <a href="#program">سوووبر دكتور</a>
+      <a href="#clients">عملاؤنا</a>
+      <a href="#packages">الباكدجات</a>
       <a href="#check">كشف سريع</a>
       <a href="#faq">أسئلة</a>
     </nav>
@@ -323,32 +386,160 @@ summary:after{color:var(--stamp)}
   <div class="wrap">
     <div class="intro">
       <h2>سوووبر دكتور: 3 شهور، وفريق واحد بيشتغل على اسمك</h2>
-      <p>البرنامج مبني حوالين البودكاست. منه بيطلع محتوى الأسبوع كله، وهو اللي بيخلّي المريض يحس إنه يعرفك قبل أول كشف.</p>
+      <p>البرنامج مبني حوالين البودكاست. من الحلقة بيطلع محتوى كتير، وهو اللي بيخلّي المريض يحس إنه يعرفك قبل أول كشف.</p>
     </div>
     <div class="program-grid">
       <div class="podcast">
         <h3>بودكاست طبي باسمك</h3>
-        <p>حلقة كل أسبوع. بنحضّر الأسئلة، وبنصوّر، وبنمنتج، وإنت تتكلم بس.</p>
+        <p>حلقة كاملة باسمك. بنحضّر الأسئلة، وبنصوّر، وبنمنتج، وإنت تتكلم بس.</p>
         <ul>
-          <li>حلقات «اسأل الدكتور» من أسئلة العيادة الحقيقية</li>
-          <li>«خرافة ولا حقيقة» عن معلومات غلط منتشرة في تخصصك</li>
-          <li>ضيوف من تخصصات قريبة بيوصلوك لجمهورهم</li>
+          <li>أسئلة من اللي مرضاك بيسألوها في العيادة فعلاً</li>
+          <li>فقرة «خرافة ولا حقيقة» عن معلومات غلط منتشرة في تخصصك</li>
+          <li>مقاطع قصيرة من الحلقة تتنشر على صفحاتك</li>
         </ul>
         <div class="wave" aria-hidden="true" id="wave"></div>
       </div>
       <ul class="incl">
         <li><b>إدارة السوشيال ميديا</b><span>نشر وردود وخطة شهرية، من مقاطع البودكاست نفسه.</span></li>
         <li><b>تصوير العيادة والعمليات</b><span>علشان المريض يشوف المكان قبل ما ييجي.</span></li>
-        <li><b>ظهور تلفزيوني</b><span>لما يبقى عندك محتوى كفاية يتبني عليه.</span></li>
-        <li><b>إعلانات ممولة</b><span>في الشهر التالت، على المحتوى اللي أثبت نفسه.</span></li>
+        <li><b>ظهور تلفزيوني</b><span>حلقة تلفزيونية باسمك، في باكدج 1.</span></li>
+        <li><b>إعلانات ممولة</b><span>إدارة الحملات داخلة في الباكدج، وميزانية الإعلانات نفسها خارجه.</span></li>
       </ul>
     </div>
     <div class="months">
-      <div><b>الشهر الأول</b><span>تصوير، وتجهيز البودكاست، وأول 4 حلقات</span></div>
+      <div><b>الشهر الأول</b><span>تحليل وخطة انطلاق، وتصوير، وتسجيل البودكاست</span></div>
       <div><b>الشهر التاني</b><span>نشر منتظم، وتغطية للعيادة، وقياس</span></div>
       <div><b>الشهر التالت</b><span>ظهور إعلامي، وإعلانات على الأقوى</span></div>
     </div>
-    <p style="margin-top:36px"><a class="btn btn-main" href="#contact">اسأل عن البرنامج</a></p>
+    <p style="margin-top:36px"><a class="btn btn-main" href="#packages">شوف الباكدجات</a></p>
+  </div>
+</section>
+
+<section id="clients">
+  <div class="wrap">
+    <div class="intro">
+      <h2>دكاترة وعيادات ومستشفيات وثقوا فينا</h2>
+      <p>شغلنا في القطاع الطبي في مصر والسعودية: أطباء، وعيادات، ومستشفى، وشركة أدوية، ومؤتمرات طبية. تحت نبذة عن أهمهم.</p>
+    </div>
+    <ul class="logos"><li class="rv" style="--d:0.00s"><img src="assets/logo-samy.png" alt="لوجو د. أحمد سامي المغازي" loading="lazy"></li><li class="rv" style="--d:0.05s"><img src="assets/logo-gohara.png" alt="لوجو مستشفى الجوهرة" loading="lazy"></li><li class="rv" style="--d:0.10s"><img src="assets/logo-madar.png" alt="لوجو عيادات المدار" loading="lazy"></li><li class="round rv" style="--d:0.15s"><img src="assets/logo-miracle.png" alt="لوجو Miracle" loading="lazy"></li><li class="rv" style="--d:0.20s"><img src="assets/logo-biondi.png" alt="لوجو Biondi Clinic" loading="lazy"></li><li class="rv" style="--d:0.25s"><img src="assets/logo-basra.png" alt="لوجو مؤتمر البصرة" loading="lazy"></li><li class="rv" style="--d:0.30s"><img src="assets/logo-comma.png" alt="لوجو Comma Care" loading="lazy"></li><li class="rv" style="--d:0.35s"><img src="assets/logo-bioskin.png" alt="لوجو Bioskin" loading="lazy"></li><li class="rv" style="--d:0.40s"><img src="assets/logo-heba.png" alt="لوجو د. هبة خالد" loading="lazy"></li><li class="rv" style="--d:0.45s"><img src="assets/logo-dental.png" alt="لوجو مؤتمر الأسنان" loading="lazy"></li></ul>
+    <p class="also">وكمان: FITDOSE، د. مي، د. ميادة، عالم الدواء، Glowy Clinic.</p>
+
+    <div class="cases">
+      <article class="case rv">
+        <div class="shots four">
+          <img src="assets/as1.jpg" alt="تصميم توعوي عن سكر الحمل" loading="lazy"><img src="assets/as3.jpg" alt="غلاف ريل للدكتور" loading="lazy"><img src="assets/as2.jpg" alt="تصميم شهر التوعية بالسكري" loading="lazy"><img src="assets/as4.jpg" alt="تصميم توعوي عن مخزون المبيض" loading="lazy">
+        </div>
+        <div>
+          <p class="kind">نسا وتوليد وحقن مجهري</p>
+          <h3>د. أحمد سامي المغازي</h3>
+          <div class="nums">
+            <div><b>12,291 متابع</b><span>على بيج بدأت من صفر</span></div>
+            <div><b>4.1 مليون مشاهدة</b><span>في آخر 12 شهر، وصلت لـ 1.4 مليون شخص</span></div>
+            <div><b>110 ألف زيارة</b><span>للبيج، و103 ألف ضغطة على اللينكات</span></div>
+          </div>
+          <p>محتوى شهري، تصوير في العيادة، ريلز وتصميمات.</p>
+          <p class="src">المصدر: Meta Business Suite، بيج فيسبوك، من 2 نوفمبر 2023 إلى 1 ديسمبر 2026. الزيارات والضغطات من يونيو 2024.</p>
+        </div>
+      </article>
+
+      <article class="case rv">
+        <img class="wide" src="assets/biondi_cover.jpg" alt="كافر صفحة Biondi Clinic على فيسبوك" loading="lazy">
+        <div>
+          <p class="kind">عيادة تجميل · المنصورة</p>
+          <h3>Biondi Clinic</h3>
+          <div class="nums">
+            <div><b>20 ألف متابع</b><span>على صفحة العيادة على فيسبوك</span></div>
+          </div>
+          <p>خطط محتوى شهرية، حملات عروض زي «هيلثي داي»، ريلز وتصميمات مناسبات، وإعلانات رسائل وحجوزات.</p>
+          <p class="src">المصدر: صفحة العيادة على فيسبوك، ديسمبر 2026.</p>
+        </div>
+      </article>
+
+      <article class="case rv">
+        <div class="shots">
+          <img src="assets/madar3b.jpg" alt="تصميم لعيادات المدار عن أجهزة البشرة" loading="lazy"><img src="assets/madar2b.jpg" alt="تصميم عروض إزالة الشعر" loading="lazy"><img src="assets/madar1b.jpg" alt="تصميم لعيادات المدار" loading="lazy">
+        </div>
+        <div>
+          <p class="kind">أسنان وجلدية</p>
+          <h3>مجمع عيادات المدار الطبي</h3>
+          <div class="nums">
+            <div><b>100% نمو</b><span>في أول 6 شهور</span></div>
+            <div><b>5 إلى 8% شهريًا</b><span>نمو مستمر بعد كده</span></div>
+            <div><b>+1 مليون ريال</b><span>مبيعات في الشهر</span></div>
+          </div>
+          <p>تصميمات سوشيال، إعلانات وستوري، وفيديوهات للعيادات.</p>
+          <p class="src">المصدر: أرقام العميل، خلال 2024 و2025.</p>
+        </div>
+      </article>
+
+      <article class="case rv">
+        <div class="logo-tile"><img src="assets/gohara2.jpg" alt="لوجو مستشفى الجوهرة" loading="lazy"></div>
+        <div>
+          <p class="kind">مستشفى · المنصورة</p>
+          <h3>مستشفى الجوهرة</h3>
+          <div class="nums">
+            <div><b>800 مليون جنيه</b><span>استثمارات المشروع حتى الآن</span></div>
+            <div><b>شارع الجيش</b><span>وسط مدينة الطب، في موقع مستشفى الشبان المسلمين سابقًا</span></div>
+          </div>
+          <p>إحلال وتجديد بفكر تكاملي أكثر تطورًا. شغلنا: الهوية البصرية، استراتيجية المحتوى، وإدارة الصفحات.</p>
+          <p class="src">المصدر: بيانات العميل.</p>
+        </div>
+      </article>
+
+      <article class="case stack rv">
+        <div>
+          <p class="kind">شركة أدوية · السعودية</p>
+          <h3>ميركل: دكاترة كتير، وبراند واحد</h3>
+          <p>عن طريق ميركل اشتغلنا مع أكتر من طبيب وطبيبة بجنسيات مختلفة. دي حملة واحدة بس: تصميم باسم كل دكتور في اليوم الوطني.</p>
+        </div>
+        <img class="wide" src="assets/mirwall.jpg" alt="12 تصميم لأطباء ميركل في حملة اليوم الوطني السعودي" loading="lazy">
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="packages">
+  <div class="wrap">
+    <div class="intro">
+      <h2>3 باكدجات، اختار اللي يناسب عيادتك</h2>
+      <p>كل باكدج مدتها 3 شهور، والسعر للمدة كلها.</p>
+    </div>
+    <div class="packs">
+      <div class="pack top rv">
+        <p class="for">الأكثر تكاملاً</p>
+        <h3>باكدج 1</h3>
+        <ul><li><b>60</b> تصميم</li><li><b>35</b> ستوري</li><li><b>18</b> ريل</li><li>حلقة بودكاست</li><li><b>ظهور تلفزيوني</b></li></ul>
+        <p class="price">89,000 جنيه<small>للـ3 شهور</small></p>
+      </div>
+      <div class="pack rv" style="--d:.08s">
+        <p class="for">للعيادة المتوسطة</p>
+        <h3>باكدج 2</h3>
+        <ul><li><b>45</b> تصميم</li><li><b>25</b> ستوري</li><li><b>18</b> ريل</li><li>حلقة بودكاست</li></ul>
+        <p class="price">60,000 جنيه<small>للـ3 شهور</small></p>
+      </div>
+      <div class="pack rv" style="--d:.16s">
+        <p class="for">للعيادة الناشئة</p>
+        <h3>باكدج 3</h3>
+        <ul><li><b>45</b> تصميم</li><li><b>25</b> ستوري</li><li>تختار: <b>12</b> ريل في العيادة أو المركز، <b>أو</b> حلقة بودكاست</li></ul>
+        <p class="price">45,000 جنيه<small>للـ3 شهور</small></p>
+      </div>
+    </div>
+
+    <div class="all">
+      <div>
+        <h3>في كل الباكدجات، معاك كمان</h3>
+        <p>الخمس حاجات دي موجودة في التلات باكدجات.</p>
+      </div>
+      <ul>
+        <li><b>تحليل نقاط القوة والضعف</b><span>نعرف إنت واقف فين قبل ما نبدأ.</span></li>
+        <li><b>خطة للانطلاق</b><span>خطوات واضحة من أول يوم.</span></li>
+        <li><b>جلسات إعداد محتوى مع الدكتور</b><span>بنجهّز معاك كلامك قبل التصوير.</span></li>
+        <li><b>استشارات تسويقية</b><span>رأي تسويقي في قراراتك طول المدة.</span></li>
+        <li><b>تقارير أسبوعية دورية</b><span>تشوف الأرقام أول بأول.</span></li>
+      </ul>
+    </div>
+    <div class="adnote rv"><b>حملات إعلانية مدفوعة</b><span>تقدر تعمل حملات ممولة وقت ما تحب. خدمة إدارة الحملات داخلة في الباكدج، وميزانية الإعلانات نفسها خارج الباكدج.</span></div>
+    <p style="margin-top:36px"><a class="btn btn-main" href="#contact">احجز مكالمة ونحدد الباكدج</a></p>
   </div>
 </section>
 
@@ -402,7 +593,7 @@ summary:after{color:var(--stamp)}
       <details><summary>لازم أظهر بوشّي؟</summary><p>مش شرط، بس ده أسرع طريقة الناس تثق فيك. لو مش مرتاح قدام الكاميرا، بنبدأ بالبودكاست الصوتي وبنتدرج.</p></details>
       <details><summary>إمتى هشوف نتيجة؟</summary><p>الصفحة والملف بيبانوا مختلفين من أول شهر. الحجوزات بتزيد بشكل واضح من الشهر التاني لما المحتوى يبقى منتظم. وبنبعتلك أرقام كل أسبوع.</p></details>
       <details><summary>بتشتغلوا برّه مصر؟</summary><p>أيوه، عندنا عملاء في السعودية وعُمان، والتصوير بيترتب على حسب مكانك.</p></details>
-      <details><summary>البرنامج بكام؟</summary><p>على حسب تخصصك وعدد الحلقات اللي محتاجها. في المكالمة بنقولك الرقم بالظبط ومن غير التزام.</p></details>
+      <details><summary>البرنامج بكام؟</summary><p>3 باكدجات: 45,000 و60,000 و89,000 جنيه، والسعر للـ3 شهور كاملة. إدارة الحملات الإعلانية داخلة في السعر، وميزانية الإعلانات نفسها خارجه. في المكالمة بنحدد أنهي باكدج يناسب عيادتك.</p></details>
     </div>
   </div>
 </section>
@@ -483,6 +674,10 @@ $('#form').addEventListener('submit',e=>{e.preventDefault();const d=Object.fromE
  $('#msg').textContent=m;$('#fields').style.display='none';$('#done').classList.add('show');
  $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(m);$('#copy').textContent='اتنسخت'}catch(_){$('#copy').textContent='حدد الرسالة وانسخها'}};
 });
+
+// scroll reveal
+const rv=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});rv.forEach(x=>io.observe(x))}else rv.forEach(x=>x.classList.add('in'));
 </script>
 </body>
 </html>
