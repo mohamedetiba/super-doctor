@@ -56,7 +56,7 @@ section{padding:64px 0}
   <div class="wrap">
     <a href="#top" aria-label="أول الصفحة"><img class="sym" src="assets/etiba-symbol.svg" alt="" width="44" height="44"></a>
     <nav aria-label="أقسام الصفحة">
-      <a href="#why">ليه دلوقتي</a><a href="#program">البرنامج</a><a href="#clients">شغلنا</a><a href="#packages">الباكدجات</a><a href="#check">كشف سريع</a><a href="#faq">أسئلة</a>
+      <a href="#why">ليه دلوقتي</a><a href="#program">البرنامج</a><a href="#clients">شغلنا</a><a href="#packages">الباكدجات</a><a href="#check">تقييم العيادة</a><a href="#faq">أسئلة</a>
     </nav>
     <a class="btn btn-teal" href="#contact">احجز مكالمة</a>
   </div>
@@ -441,7 +441,7 @@ section{padding:64px 0}
 
 <style>
 /* quick check: two tools behind one switch */
-.tool{max-width:620px;margin:26px auto 0;background:var(--mint);border-radius:var(--r);padding:8px}
+.tool{max-width:680px;margin:26px auto 0;background:var(--mint);border-radius:var(--r);padding:8px}
 .switch{display:flex;gap:4px;background:#fff;border-radius:12px;padding:4px}
 .switch button{flex:1;border:0;background:transparent;font-weight:700;font-size:14px;color:var(--ink-2);padding:12px 6px;border-radius:9px;cursor:pointer;transition:background .25s,color .25s}
 .switch button[aria-selected=true]{background:var(--teal);color:#fff}
@@ -462,22 +462,56 @@ input[type=range]{width:100%;accent-color:var(--teal);height:28px}
 .score{font-size:56px;font-weight:800;color:var(--teal);line-height:1.1}
 .result p{color:var(--ink-2);margin:8px 0 16px}
 .center{text-align:center}.center .h2,.center .sub{margin-inline:auto}
+.qa-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--ink-2)}
+.qa-axis{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--teal);background:#fff;border-radius:999px;padding:5px 12px}
+.qa-bar{height:6px;background:#fff;border-radius:9px;margin:12px 0 4px;overflow:hidden}
+.qa-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--dot));border-radius:9px;transition:width .45s cubic-bezier(.2,.7,.2,1)}
+.qa-step{animation:swap .4s cubic-bezier(.2,.7,.2,1)}
+.qa-opts{display:grid;gap:8px}
+.qa-opts button{display:flex;align-items:center;gap:12px;text-align:right;font:600 15px var(--body);color:var(--ink);background:#fff;border:1.5px solid transparent;border-radius:14px;padding:13px 14px;cursor:pointer;transition:border-color .2s,transform .2s,background .2s}
+.qa-opts button:before{content:"";flex:0 0 18px;height:18px;border-radius:50%;border:2px solid var(--line);transition:border .2s,background .2s}
+.qa-opts button:hover{border-color:var(--teal);transform:translateX(-3px)}
+.qa-opts button.pick{border-color:var(--teal);background:var(--mint-3)}
+.qa-opts button.pick:before{border:5px solid var(--teal)}
+.qa-nav{display:flex;justify-content:space-between;margin-top:14px}
+.qa-nav button{border:0;background:none;color:var(--ink-2);font:700 14px var(--body);cursor:pointer;padding:6px 2px}
+.qa-nav button:disabled{opacity:.35;cursor:default}
+.qa-res{display:grid;grid-template-columns:170px 1fr;gap:22px;align-items:center}
+.ring{position:relative;width:170px;height:170px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12}
+.ring .bg{stroke:#fff}.ring .fg{stroke:var(--teal);stroke-linecap:round;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1)}
+.ring b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:44px;font-weight:800;color:var(--teal);line-height:1}
+.ring b small{font-size:13px;color:var(--ink-2);font-weight:600;margin-top:4px}
+.lvl{display:inline-block;font-weight:800;font-size:14px;background:var(--ink);color:#fff;border-radius:999px;padding:5px 14px}
+.qa-res h3{font-size:21px;margin:10px 0 6px}
+.qa-res p{color:var(--ink-2);font-size:15px;margin:0}
+.axes{display:grid;gap:9px;margin:22px 0 4px}
+.ax{display:grid;grid-template-columns:150px 1fr 42px;gap:10px;align-items:center;font-size:14px;font-weight:600}
+.ax .t{height:10px;background:#fff;border-radius:9px;overflow:hidden}
+.ax .t i{display:block;height:100%;width:0;border-radius:9px;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.ax em{font-style:normal;font-weight:800;text-align:left;direction:ltr}
+.fix{background:#fff;border-radius:14px;padding:16px 18px;margin:16px 0}
+.fix h4{font-size:16px;margin:0 0 10px}
+.fix ol{margin:0;padding-inline-start:20px;display:grid;gap:10px}
+.fix li{font-size:14px;color:var(--ink-2)}.fix li b{color:var(--ink);display:block;font-size:15px}
+@media (max-width:620px){.qa-res{grid-template-columns:1fr;justify-items:center;text-align:center}.ring{width:150px;height:150px}.ax{grid-template-columns:110px 1fr 38px;font-size:13px}}
 </style>
 <section id="check">
   <div class="wrap">
-    <div class="center"><h2 class="h2 rv">كشف سريع على عيادتك</h2><p class="sub rv">دقيقة واحدة، والنتيجة بتتبعت مع طلب المكالمة لو حبيت.</p></div>
+    <div class="center"><h2 class="h2 rv">تقييم حقيقي لعيادتك</h2><p class="sub rv">23 سؤال في 6 محاور، حوالي 4 دقايق. في الآخر هتعرف مستوى عيادتك، وأضعف 3 نقط عندك، وتبدأ منين.</p></div>
     <div class="tool rv">
       <div class="switch" role="tablist" aria-label="أدوات الكشف" id="toolTabs">
-        <button type="button" role="tab" aria-selected="true" data-p="pCalc">المواعيد الفاضية بتكلّفك كام؟</button>
-        <button type="button" role="tab" aria-selected="false" data-p="pQuiz">حضورك أونلاين</button>
+        <button type="button" role="tab" aria-selected="true" data-p="pQuiz">تقييم العيادة</button>
+        <button type="button" role="tab" aria-selected="false" data-p="pCalc">المواعيد الفاضية بتكلّفك كام؟</button>
       </div>
-      <div class="pane on" id="pCalc">
+      <div class="pane" id="pCalc">
         <div class="field"><label for="r1">سعر الكشف بالجنيه <output id="v1">400</output></label><input type="range" id="r1" min="100" max="2000" step="50" value="400"></div>
         <div class="field"><label for="r2">مواعيد فاضية في اليوم <output id="v2">4</output></label><input type="range" id="r2" min="1" max="20" value="4"></div>
         <div class="field"><label for="r3">أيام شغل في الشهر <output id="v3">22</output></label><input type="range" id="r3" min="8" max="30" value="22"></div>
         <div class="loss"><b id="lossV">35,200 جنيه</b><span>في الشهر، لو المواعيد دي اتملت</span></div>
       </div>
-      <div class="pane" id="pQuiz"><div id="qBox"></div></div>
+      <div class="pane on" id="pQuiz"><div id="qBox" aria-live="polite"></div></div>
     </div>
   </div>
 </section>
@@ -620,16 +654,67 @@ ptabs.forEach(b=>b.onclick=()=>{ptabs.forEach(x=>x.setAttribute('aria-selected',
 const ttabs=$$('#toolTabs button');
 ttabs.forEach(b=>b.onclick=()=>{ttabs.forEach(x=>x.setAttribute('aria-selected',x===b));$$('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p))});
 
-// quiz
-const Q=['ملف عيادتك على جوجل فيه صور ومواعيد وخدمات؟','عندك أكتر من 20 تقييم على جوجل؟','بتنشر 3 مرات في الأسبوع على الأقل؟','فيه فيديوهات إنت بتتكلم فيها؟','المريض يقدر يحجز من واتساب في ضغطة؟','بتعرف كل مريض جديد عرفك منين؟'];
-let qi=0,yes=0;const result={};
+// clinic assessment: 6 axes, graded answers, weighted score
+const AX=[
+ {k:'g',n:'جوجل والتقييمات',c:'#14A593',fix:'كمّل ملف جوجل بالصور والمواعيد والخدمات، واطلب تقييم من كل مريض راضي، ورد على كل تقييم حتى السلبي.'},
+ {k:'s',n:'السوشيال والمحتوى',c:'#3FD3BD',fix:'انشر 3 مرات في الأسبوع على الأقل، وخلي نص المحتوى فيديوهات بصوتك في تخصصك، مش عروض وتهاني بس.'},
+ {k:'i',n:'الهوية والصورة',c:'#E05AA3',fix:'ثبّت لوجو وألوان على كل حاجة، وصوّر العيادة تصوير احترافي، ووحّد الاسم والعنوان والتليفون في كل مكان.'},
+ {k:'b',n:'الحجز وتجربة المريض',c:'#0F6F64',fix:'رد على الرسايل في أقل من ساعة، وخلّي الحجز من واتساب في ضغطة، وتابع كل حد سأل ومحجزش.'},
+ {k:'a',n:'الإعلانات والقياس',c:'#F0A04B',fix:'وقّف زرار Boost، واعمل حملات حجز منظمة بإعادة استهداف، واعرف تكلفة الحجز ومصدر كل مريض جديد.'},
+ {k:'r',n:'السمعة والظهور',c:'#7B6CF6',fix:'اظهر في بودكاست أو برنامج في تخصصك، وخلّي اللي يكتب اسمك في جوجل يلاقي صفحات وفيديوهات ولقاءات.'}];
+const QS=[
+ ['g','ملف عيادتك على جوجل ماب عامل إزاي؟',['مفيش ملف، أو مش عارف','موجود بس ناقص صور أو مواعيد','كامل بصور ومواعيد وخدمات','كامل ومتحدّث وبننزل عليه بوستات']],
+ ['g','عندك كام تقييم على جوجل؟',['أقل من 10','من 10 لـ 50','من 50 لـ 150','أكتر من 150']],
+ ['g','متوسط تقييمك على جوجل كام؟',['أقل من 4 أو مفيش تقييمات','من 4 لـ 4.4','من 4.5 لـ 4.7','4.8 أو أكتر']],
+ ['g','بترد على التقييمات؟',['لأ','أحيانًا','على أغلبها','على كلها، حتى السلبية']],
+ ['s','بتنشر على صفحاتك قد إيه؟',['مش منتظم','مرة في الأسبوع','2 لـ 3 مرات في الأسبوع','4 مرات أو أكتر في الأسبوع']],
+ ['s','فيه فيديوهات إنت بتتكلم فيها بنفسك؟',['لأ','نادرًا','حوالي مرة في الشهر','كل أسبوع']],
+ ['s','أغلب المحتوى بتاعك عامل إزاي؟',['عروض وتهاني ومناسبات','معلومات طبية عامة منقولة','محتوى من تخصصك بصوتك','محتوى بصوتك وقصص حالات بموافقتهم']],
+ ['s','الريل بتاعك بيجيب كام مشاهدة في المتوسط؟',['أقل من 1,000','من 1,000 لـ 5,000','من 5,000 لـ 20,000','أكتر من 20,000']],
+ ['i','عندك هوية ثابتة للعيادة؟',['لأ','لوجو بس','لوجو وألوان ثابتة','هوية كاملة على كل حاجة']],
+ ['i','صور العيادة اللي على صفحاتك عاملة إزاي؟',['مفيش صور للعيادة','صور موبايل عادية','صور كويسة بس قديمة','تصوير احترافي حديث']],
+ ['i','عندك موقع للعيادة؟',['لأ','صفحة قديمة أو مش شغالة','موقع شغال بس مش بيتحدث','موقع بيتحدث وبيجيب حجوزات']],
+ ['i','اسم العيادة وعنوانها وتليفونها نفس الحاجة في كل مكان؟',['مختلفة من مكان للتاني','أغلبها زي بعض','كلها زي بعض بالظبط']],
+ ['b','الرد على رسايل المرضى بياخد قد إيه؟',['أكتر من يوم','كام ساعة','أقل من ساعة','دقايق، أو رد آلي ذكي']],
+ ['b','المريض يحجز إزاي؟',['يتصل بس','يبعت رسالة ويستنى الرد','واتساب مباشر في ضغطة','حجز أونلاين أو رد آلي بيحجز له']],
+ ['b','بتتابع اللي سأل ومحجزش؟',['لأ','أحيانًا','دايمًا، ومسجلين ده في شيت أو CRM']],
+ ['b','مواعيدك مليانة بنسبة قد إيه؟',['أقل من 40%','من 40% لـ 70%','من 70% لـ 90%','أكتر من 90%، وفيه انتظار']],
+ ['a','بتعمل إعلانات ممولة؟',['لأ','زرار Boost على البوستات','حملات منظمة','حملات منظمة وإعادة استهداف واختبارات']],
+ ['a','تعرف الحجز الواحد من الإعلانات بيكلفك كام؟',['لأ','تقريبًا','أيوه، بالرقم']],
+ ['a','بتعرف كل مريض جديد عرفك منين؟',['لأ','أحيانًا بنسأل','بنسجّل ده لكل مريض']],
+ ['a','عندك تقرير بأرقام صفحاتك وإعلاناتك؟',['لأ','أحيانًا','كل شهر','كل أسبوع']],
+ ['r','ظهرت في تلفزيون أو بودكاست أو مواقع أخبار؟',['لأ','مرة واحدة','كذا مرة','بانتظام']],
+ ['r','لو حد كتب اسمك في جوجل هيلاقي إيه؟',['مش هيلاقي حاجة واضحة','صفحة واحدة بس','صفحاتك وتقييماتك','صفحات وفيديوهات ولقاءات ومقالات']],
+ ['r','أغلب مرضاك الجداد بييجوا منين؟',['ترشيحات بس','ترشيحات وشوية من الأونلاين','نص ونص','أغلبهم من الأونلاين']]];
+const LV=[[0,'العيادة مش باينة','المرضى بيدوّروا ومش لاقيينك. الأساس محتاج يتعمل الأول، وده أسرع جزء بيجيب نتيجة.'],
+ [40,'بداية','عندك أساس، بس فيه ثغرات بتودّي المرضى لغيرك. أغلبها سهل يتقفل في أول شهر.'],
+ [60,'بتتحرك صح','عيادتك ظاهرة، والخطوة الجاية إنك تبقى الاسم اللي بيتقال أول واحد في تخصصك.'],
+ [80,'سوووبر دكتور','عيادتك في مستوى عالي. اللي فاضل تكبير الظهور الإعلامي وتثبيت اسمك كمرجع.']];
+let qi=0;const ans=[];const result={};
+function scoreAll(){const per={};AX.forEach(a=>per[a.k]={s:0,m:0});
+ QS.forEach((q,i)=>{const m=q[2].length-1;per[q[0]].m+=m;per[q[0]].s+=(ans[i]??0)});
+ const pc={};AX.forEach(a=>pc[a.k]=Math.round(per[a.k].s/per[a.k].m*100));
+ const tot=Math.round(AX.reduce((t,a)=>t+pc[a.k],0)/AX.length);return{pc,tot}}
 function renderQ(){const b=$('#qBox');
- if(qi<Q.length){b.innerHTML=`<p class="q-count">سؤال ${qi+1} من ${Q.length}</p><p class="q-text">${Q[qi]}</p><div class="q-btns"><button class="yes" data-v="1">أيوه</button><button data-v="0">لأ</button></div>`;
-  b.querySelectorAll('button').forEach(x=>x.onclick=()=>{yes+=+x.dataset.v;qi++;renderQ()});return}
- const t=yes>=5?'الأساس عندك كويس. الخطوة الجاية إنك تزوّد المحتوى.':yes>=3?'فيه ثغرات بتخلّي ناس تروح لغيرك، وأغلبها سهل يتقفل.':'المرضى بيدوّروا ومش لاقيينك. الأساس محتاج يتعمل الأول.';
- result.quiz=`اختبار الحضور: ${yes} من ${Q.length}`;
- b.innerHTML=`<div class="result"><div class="score">${yes}/${Q.length}</div><p>${t}</p><div class="q-btns"><a class="yes" href="#contact">ابعت النتيجة مع طلب المكالمة</a><button id="re">أعيد</button></div></div>`;
- $('#re').onclick=()=>{qi=0;yes=0;renderQ()};
+ if(qi<QS.length){const q=QS[qi],ax=AX.find(a=>a.k===q[0]);
+  b.innerHTML=`<div class="qa-step"><div class="qa-top"><span class="qa-axis">${ax.n}</span><span>سؤال ${qi+1} من ${QS.length}</span></div>
+  <div class="qa-bar"><i style="width:${qi/QS.length*100}%"></i></div>
+  <p class="q-text">${q[1]}</p><div class="qa-opts">${q[2].map((o,i)=>`<button type="button" data-v="${i}"${ans[qi]===i?' class="pick"':''}>${o}</button>`).join('')}</div>
+  <div class="qa-nav"><button type="button" id="qBack"${qi?'':' disabled'}>→ السابق</button><button type="button" id="qRe">ابدأ من الأول</button></div></div>`;
+  b.querySelectorAll('.qa-opts button').forEach(x=>x.onclick=()=>{x.classList.add('pick');ans[qi]=+x.dataset.v;setTimeout(()=>{qi++;renderQ()},calm?0:220)});
+  $('#qBack').onclick=()=>{if(qi){qi--;renderQ()}};$('#qRe').onclick=()=>{qi=0;ans.length=0;renderQ()};return}
+ const {pc,tot}=scoreAll(),lv=[...LV].reverse().find(l=>tot>=l[0]);
+ const weak=[...AX].sort((a,b)=>pc[a.k]-pc[b.k]).slice(0,3);
+ result.quiz=`تقييم العيادة: ${tot}/100 (${lv[1]})\n`+AX.map(a=>`- ${a.n}: ${pc[a.k]}%`).join('\n');
+ const C=2*Math.PI*78;
+ b.innerHTML=`<div class="qa-step"><div class="qa-res"><div class="ring"><svg viewBox="0 0 170 170"><circle class="bg" cx="85" cy="85" r="78"/><circle class="fg" cx="85" cy="85" r="78" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><b><span id="totN">0</span><small>من 100</small></b></div>
+  <div><span class="lvl">${lv[1]}</span><h3>مستوى عيادتك أونلاين</h3><p>${lv[2]}</p></div></div>
+  <div class="axes">${AX.map(a=>`<div class="ax"><span>${a.n}</span><span class="t"><i style="background:${a.c}" data-w="${pc[a.k]}"></i></span><em>${pc[a.k]}%</em></div>`).join('')}</div>
+  <div class="fix"><h4>ابدأ من هنا: أضعف 3 نقط عندك</h4><ol>${weak.map(a=>`<li><b>${a.n} (${pc[a.k]}%)</b>${a.fix}</li>`).join('')}</ol></div>
+  <div class="q-btns"><a class="yes" href="#contact">ابعت النتيجة مع طلب المكالمة</a><button type="button" id="re">أعيد التقييم</button></div></div>`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{b.querySelector('.fg').style.strokeDashoffset=C*(1-tot/100);b.querySelectorAll('.ax i').forEach(i=>i.style.width=i.dataset.w+'%');
+  const el=$('#totN'),t0=performance.now();(function tick(t){const k=Math.min(1,(t-t0)/1300),e=1-Math.pow(1-k,3);el.textContent=Math.round(tot*e);if(k<1&&!calm)requestAnimationFrame(tick);else el.textContent=tot})(t0)}));
+ $('#re').onclick=()=>{qi=0;ans.length=0;delete result.quiz;renderQ()};
 }
 renderQ();
 
