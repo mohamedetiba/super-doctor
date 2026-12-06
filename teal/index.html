@@ -335,7 +335,7 @@ section{padding:64px 0}
       <article class="case rv">
         <div class="media shots"><img src="assets/madar3b.jpg" alt="تصميم لعيادات المدار عن أجهزة البشرة" loading="lazy"><img src="assets/madar2b.jpg" alt="تصميم عروض إزالة الشعر" loading="lazy"><img src="assets/madar1b.jpg" alt="تصميم لعيادات المدار" loading="lazy"></div>
         <div class="body"><p class="kind">أسنان وجلدية</p><h3>مجمع عيادات المدار الطبي</h3>
-          <div class="nums"><div><b>100% نمو</b><span>في أول 6 شهور</span></div><div><b>5 إلى 8%</b><span>نمو شهري بعد كده</span></div><div><b>+1 مليون ريال</b><span>مبيعات في الشهر</span></div></div>
+          <div class="nums"><div><b>100% نمو</b><span>في المبيعات في أول 6 شهور</span></div><div><b>5 إلى 8%</b><span>نمو شهري في المبيعات بعد كده</span></div><div><b>+1 مليون ريال</b><span>مبيعات في الشهر</span></div></div>
           <p class="did">تصميمات سوشيال، إعلانات وستوري، وفيديوهات للعيادات.</p>
           <p class="src">المصدر: أرقام العميل، خلال 2024 و2025.</p></div>
       </article>
@@ -490,6 +490,8 @@ details p{color:var(--ink-2);padding-bottom:18px;font-size:15px}
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;background:#fff;border-radius:24px;padding:36px}
 .me{display:flex;gap:16px;align-items:center;margin-top:22px}
 .me img{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:50% 10%}
+.direct{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:18px}.direct .tel{margin:0}
+.wa-btn,.q-btns .wa{background:#1FA855!important;color:#fff!important;border-color:#1FA855!important}.wa-btn{padding:12px 20px;font-size:15px}
 .tel{display:inline-block;margin-top:18px;text-decoration:none;color:var(--ink-2);font-size:15px}.tel b{color:var(--teal);font-size:18px}
 .me b{display:block}.me span{color:var(--ink-2);font-size:14px}
 form{display:grid;gap:14px}
@@ -527,7 +529,7 @@ footer a{color:#fff}
         <h2 class="h2">نتكلم 15 دقيقة؟</h2>
         <p class="sub">هتقولي وضع العيادة، وأقولك أول 3 حاجات تعملها، حتى لو قررت ماتشتغلش معايا.</p>
         <div class="me"><img src="assets/etiba.jpg" alt="" loading="lazy" width="76" height="76"><div><b>محمد عتيبة</b><span>تسويق للعيادات في مصر والسعودية وعُمان</span></div></div>
-        <a class="tel" href="tel:+201019008123">أو كلّمنا مباشرة: <b dir="ltr">01019008123</b></a>
+        <div class="direct"><a class="tel" href="tel:+201019008123">أو كلّمنا مباشرة: <b dir="ltr">01019008123</b></a><a class="btn wa-btn" href="https://wa.me/201019008123?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D8%B3%D9%88%D9%88%D9%88%D8%A8%D8%B1%20%D8%AF%D9%83%D8%AA%D9%88%D8%B1" target="_blank" rel="noopener">واتساب</a></div>
       </div>
       <form id="form" novalidate>
         <div id="fields" style="display:grid;gap:14px">
@@ -547,11 +549,12 @@ footer a{color:#fff}
         </div>
         <div class="done" id="done">
           <h3 style="font-size:20px">الرسالة جاهزة</h3>
-          <p style="color:var(--ink-2);font-size:15px">ابعتها على صفحتي في فيسبوك وهرد عليك أحدد معاك ميعاد.</p>
+          <p style="color:var(--ink-2);font-size:15px">ابعتها على واتساب أو على صفحتي في فيسبوك، وهرد عليك أحدد معاك ميعاد.</p>
           <div class="msg" id="msg"></div>
           <div class="q-btns">
+            <a class="yes wa" id="wa" href="https://wa.me/201019008123" target="_blank" rel="noopener">ابعت على واتساب</a>
+            <a href="https://m.me/61585452014440" target="_blank" rel="noopener">افتح ماسنجر</a>
             <button type="button" id="copy">انسخ الرسالة</button>
-            <a class="yes" href="https://m.me/61585452014440" target="_blank" rel="noopener">افتح ماسنجر</a>
           </div>
         </div>
       </form>
@@ -563,7 +566,7 @@ footer a{color:#fff}
 <footer>
   <div class="wrap">
     <img src="assets/etiba-logo-white.svg" alt="business with عتيبه" width="280" height="100" loading="lazy">
-    <span><a href="tel:+201019008123" dir="ltr">01019008123</a> · <a href="https://www.facebook.com/profile.php?id=61585452014440" target="_blank" rel="noopener">صفحة بيزنس مع عتيبة على فيسبوك</a></span>
+    <span><a href="tel:+201019008123" dir="ltr">01019008123</a> · <a href="https://wa.me/201019008123" target="_blank" rel="noopener">واتساب</a> · <a href="https://www.facebook.com/profile.php?id=61585452014440" target="_blank" rel="noopener">صفحة بيزنس مع عتيبة على فيسبوك</a></span>
   </div>
 </footer>
 
@@ -634,7 +637,7 @@ $('#form').addEventListener('input',()=>$('#err').textContent='');
 $('#form').addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
  if(!d.n||!d.s||!d.p){$('#err').textContent='اكتب الاسم والتخصص ورقم الموبايل.';return}
  const m=[`أهلاً، عايز أحجز مكالمة`,`الاسم: ${d.n}`,`التخصص: ${d.s}`,`المدينة: ${d.c||'-'}`,`الموبايل: ${d.p}`,`الباكدج: ${d.g}`,result.quiz,result.calc].filter(Boolean).join('\n');
- $('#msg').textContent=m;$('#fields').style.display='none';$('#done').classList.add('show');
+ $('#msg').textContent=m;$('#wa').href='https://wa.me/201019008123?text='+encodeURIComponent(m);$('#fields').style.display='none';$('#done').classList.add('show');
  $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(m);$('#copy').textContent='اتنسخت'}catch(_){$('#copy').textContent='حدد الرسالة وانسخها'}};
 });
 </script>

@@ -13,6 +13,6 @@ if(form){form.addEventListener('input',()=>$('#err').textContent='');
  form.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(form));
   if(!d.n||!d.p){$('#err').textContent='اكتب الاسم ورقم الموبايل.';return}
   const m=[form.dataset.open,`الاسم: ${d.n}`,d.s?`${form.dataset.s}: ${d.s}`:'',`الموبايل: ${d.p}`,d.g?`${form.dataset.g}: ${d.g}`:''].filter(Boolean).join('\n');
-  $('#msg').textContent=m;$('#fields').style.display='none';$('#done').classList.add('show');
+  $('#msg').textContent=m;const w=$('#wa');if(w)w.href='https://wa.me/201019008123?text='+encodeURIComponent(m);$('#fields').style.display='none';$('#done').classList.add('show');
   $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(m);$('#copy').textContent='اتنسخت'}catch(_){$('#copy').textContent='حدد الرسالة وانسخها'}};
  })}
