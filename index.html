@@ -690,16 +690,15 @@ $$('.arrows').forEach(a=>{const rail=$('#'+a.dataset.for),[prev,next]=a.querySel
   prev.onclick=()=>step(-1);next.onclick=()=>step(1);
   rail.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(1);if(e.key==='ArrowRight')step(-1)})});
 
-// clients rail plays itself: pauses on touch, hover or focus, and off screen
-(function(){const rail=$('#caseRail');if(!rail||calm)return;let on=false,hold=false,t;
- const next=()=>{if(!on||hold)return;const w=rail.firstElementChild.offsetWidth+16,max=rail.scrollWidth-rail.clientWidth,x=Math.abs(rail.scrollLeft);
+// clients rail plays itself; a drag, wheel or arrow click pauses it for a few seconds
+(function(){const rail=$('#caseRail');if(!rail||calm)return;let on=false,until=0,t;
+ const next=()=>{if(!on||Date.now()<until)return;const w=rail.firstElementChild.offsetWidth+16,max=rail.scrollWidth-rail.clientWidth,x=Math.abs(rail.scrollLeft);
   if(x>=max-8)rail.scrollTo({left:0,behavior:'smooth'});else rail.scrollBy({left:-w,behavior:'smooth'})};
- const go=()=>{clearInterval(t);t=setInterval(next,3800)};
- new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on)go();else clearInterval(t)},{threshold:.4}).observe(rail);
- const stop=()=>{hold=true;clearTimeout(rail._r)},resume=()=>{clearTimeout(rail._r);rail._r=setTimeout(()=>{hold=false;go()},5000)};
- ['pointerenter','touchstart','focusin'].forEach(e=>rail.addEventListener(e,stop,{passive:true}));
- ['pointerleave','touchend','focusout'].forEach(e=>rail.addEventListener(e,resume,{passive:true}));
- document.querySelectorAll('[data-for=caseRail] button').forEach(b=>b.addEventListener('click',()=>{stop();resume()}));
+ t=setInterval(next,3500);
+ new IntersectionObserver(es=>{on=es[0].isIntersecting},{threshold:.25}).observe(rail);
+ const pause=()=>{until=Date.now()+5000};
+ ['pointerdown','touchstart','wheel'].forEach(e=>rail.addEventListener(e,pause,{passive:true}));
+ document.querySelectorAll('[data-for=caseRail] button').forEach(b=>b.addEventListener('click',pause));
 })();
 
 // package tabs (phones)
