@@ -2,9 +2,9 @@
 
 موقع تسويق طبي للدكاترة والعيادات.
 
-- الرئيسية: https://mohamedetiba.github.io/super-doctor/
-- البودكاست: https://mohamedetiba.github.io/super-doctor/podcast/
-- مستشفى الجوهرة: https://mohamedetiba.github.io/super-doctor/gohara/
-- النسخة القديمة (باستيل): https://mohamedetiba.github.io/super-doctor/pastel/
+- الرئيسية: https://superdoctor.falak.agency/
+- البودكاست: https://baraelroshta.falak.agency/
+- مستشفى الجوهرة: https://superdoctor.falak.agency/gohara/
+- النسخة القديمة (باستيل): https://superdoctor.falak.agency/pastel/
 
 روابط /teal/ القديمة بتحوّل تلقائيًا على الروابط الجديدة.
