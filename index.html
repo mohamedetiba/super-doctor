@@ -56,7 +56,7 @@ section{padding:64px 0}
   <div class="wrap">
     <a href="#top" aria-label="أول الصفحة"><img class="sym" src="assets/etiba-symbol.svg" alt="" width="44" height="44"></a>
     <nav aria-label="أقسام الصفحة">
-      <a href="#why">ليه دلوقتي</a><a href="#program">البرنامج</a><a href="#clients">شغلنا</a><a href="#packages">الباكدجات</a><a href="#check">تقييم العيادة</a><a href="#faq">أسئلة</a>
+      <a href="#why">ليه دلوقتي</a><a href="#program">البرنامج</a><a href="#compare">ليه إحنا</a><a href="#clients">شغلنا</a><a href="#packages">الباكدجات</a><a href="#check">تقييم العيادة</a><a href="#faq">أسئلة</a>
     </nav>
     <a class="btn btn-teal" href="#contact">احجز مكالمة</a>
   </div>
@@ -116,7 +116,7 @@ section{padding:64px 0}
   <div class="wrap">
     <div class="hero-top">
       <img class="logo" src="assets/etiba-logo-white.svg" alt="business with عتيبه" width="280" height="100">
-      <nav aria-label="أقسام الصفحة"><a href="#program">البرنامج</a><a href="#clients">شغلنا</a><a href="#packages">الباكدجات</a><a href="#faq">أسئلة</a></nav>
+      <nav aria-label="أقسام الصفحة"><a href="#program">البرنامج</a><a href="#compare">ليه إحنا</a><a href="#clients">شغلنا</a><a href="#packages">الباكدجات</a><a href="#faq">أسئلة</a></nav>
     </div>
     <div class="hero-grid">
       <div class="hero-text">
@@ -305,6 +305,39 @@ section{padding:64px 0}
 </section>
 
 <style>
+/* compare: super doctor vs a regular agency vs doing it alone */
+#compare{padding-bottom:20px}
+.cmp{margin-top:26px;border-radius:var(--r);overflow:hidden;background:#fff;border:1.5px solid var(--line)}
+.ch,.cr{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;align-items:stretch}
+.ch span{padding:16px 12px;font-weight:800;font-size:15px;text-align:center}
+.ch .sd{background:var(--teal);color:#fff}
+.ch .sd small{display:block;font-size:11px;font-weight:700;color:var(--mint-3)}
+.cr{border-top:1px solid var(--line)}
+.cr span{padding:12px 10px;font-size:13px;color:var(--ink-2);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;line-height:1.5}
+.cr .k{font-weight:700;color:var(--ink);font-size:14px;text-align:right;align-items:flex-start}
+.cr .sd{background:var(--mint);color:var(--ink);font-weight:700}
+.cmp i{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;font-style:normal;font-size:14px;font-weight:800}
+.cmp i.y{background:var(--teal);color:#fff}.cmp i.y:after{content:"✓"}
+.cmp i.n{background:#F6DDE9;color:#B8336F}.cmp i.n:after{content:"✕"}
+.cmp i.h{background:#FFF0D6;color:#B7791F}.cmp i.h:after{content:"~"}
+.cmp b{display:block;line-height:0}
+.cr:hover{background:#FAFCFB}
+@media (max-width:700px){
+ .ch{grid-template-columns:repeat(3,1fr)}.ch .k{display:none}.ch span{font-size:13px;padding:12px 6px}
+ .cr{grid-template-columns:repeat(3,1fr)}.cr .k{grid-column:1/-1;background:#F4F8F7;padding:10px 12px;font-size:13px}
+ .cr span{font-size:12px;padding:10px 6px}}
+</style>
+<section id="compare">
+  <div class="wrap">
+    <div class="center"><h2 class="h2 rv">سوووبر دكتور مقابل التسويق العادي</h2><p class="sub rv">نفس الفلوس ممكن تروح في بوستات وإعجابات، أو في اسم بيجيب حجوزات.</p></div>
+    <div class="cmp rv">
+      <div class="ch"><span class="k"></span><span class="sd">سوووبر دكتور<small>حاضنة طبية</small></span><span>وكالة تسويق عادية</span><span>لوحدك</span></div>
+      <div class="cr rv" style="--d:0.00s"><span class="k">متخصص في الدكاترة بس</span><span class="sd"><b><i class="y" aria-label="أيوه"></i></b>شغلنا كله طبي</span><span><b><i class="h" aria-label="جزئياً"></i></b>كل المجالات</span><span><b><i class="n" aria-label="لأ"></i></b>—</span></div><div class="cr rv" style="--d:0.04s"><span class="k">بودكاست باسمك</span><span class="sd"><b><i class="y" aria-label="أيوه"></i></b>«برا الروشتة»</span><span><b><i class="n" aria-label="لأ"></i></b>مش موجود غالبًا</span><span><b><i class="n" aria-label="لأ"></i></b>صعب لوحدك</span></div><div class="cr rv" style="--d:0.08s"><span class="k">ظهور تلفزيوني</span><span class="sd"><b><i class="y" aria-label="أيوه"></i></b>في باكدج 1</span><span><b><i class="n" aria-label="لأ"></i></b>مش من الخدمة</span><span><b><i class="n" aria-label="لأ"></i></b>محتاج علاقات</span></div><div class="cr rv" style="--d:0.12s"><span class="k">تصوير في العيادة والعمليات</span><span class="sd"><b><i class="y" aria-label="أيوه"></i></b>فريق تصوير</span><span><b><i class="h" aria-label="جزئياً"></i></b>أحيانًا</span><span><b><i class="h" aria-label="جزئياً"></i></b>بموبايلك</span></div><div class="cr rv" style="--d:0.16s"><span class="k">ملف جوجل وإدارة التقييمات</span><span class="sd"><b><i class="y" aria-label="أيوه"></i></b>في كل الباكدجات</span><span><b><i class="h" aria-label="جزئياً"></i></b>مش دايمًا</span><span><b><i class="h" aria-label="جزئياً"></i></b>لو لقيت وقت</span></div><div class="cr rv" style="--d:0.20s"><span class="k">محتوى بيراعي آداب المهنة</span><span class="sd"><b><i class="y" aria-label="أيوه"></i></b>بيتراجع منك</span><span><b><i class="h" aria-label="جزئياً"></i></b>مش مضمون</span><span><b><i class="y" aria-label="أيوه"></i></b>عليك إنت</span></div><div class="cr rv" style="--d:0.24s"><span class="k">إعلانات بتجيب حجوزات</span><span class="sd"><b><i class="y" aria-label="أيوه"></i></b>حملات وإعادة استهداف</span><span><b><i class="h" aria-label="جزئياً"></i></b>غالبًا تفاعل</span><span><b><i class="n" aria-label="لأ"></i></b>زرار Boost</span></div><div class="cr rv" style="--d:0.28s"><span class="k">تقارير بالأرقام</span><span class="sd"><b><i class="y" aria-label="أيوه"></i></b>كل أسبوع</span><span><b><i class="h" aria-label="جزئياً"></i></b>كل شهر أو مفيش</span><span><b><i class="n" aria-label="لأ"></i></b>—</span></div><div class="cr rv" style="--d:0.32s"><span class="k">شغل شخصي معاك</span><span class="sd"><b><i class="y" aria-label="أيوه"></i></b>عدد دكاترة محدود</span><span><b><i class="n" aria-label="لأ"></i></b>حساب وسط عشرات</span><span><b><i class="y" aria-label="أيوه"></i></b>إنت لوحدك</span></div><div class="cr rv" style="--d:0.36s"><span class="k">وقتك إنت</span><span class="sd"><b><i class="y" aria-label="أيوه"></i></b>تتكلم في تخصصك بس</span><span><b><i class="h" aria-label="جزئياً"></i></b>متابعة ومراجعة كتير</span><span><b><i class="n" aria-label="لأ"></i></b>كله عليك</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
 /* cases: one swipe rail instead of five stacked blocks */
 .case{background:var(--mint);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;flex-basis:min(86vw,400px)!important}
 .case .media{height:210px;background:#fff;display:grid;place-items:center;overflow:hidden;border:1px solid var(--mint)}
@@ -329,7 +362,7 @@ section{padding:64px 0}
 <section id="clients">
   <div class="wrap">
     <div class="head">
-      <div><h2 class="h2 rv">شغل اتعمل، وأرقامه معاه</h2><p class="sub rv">اسحب وشوف نبذة عن أهم العملاء.</p></div>
+      <div><h2 class="h2 rv">شغل اتعمل، وأرقامه معاه</h2><p class="sub rv">نبذة عن أهم العملاء، والكروت بتتحرك لوحدها.</p></div>
       <div class="arrows" data-for="caseRail"><button type="button" aria-label="السابق">→</button><button type="button" aria-label="التالي">←</button></div>
     </div>
     <div class="rail" id="caseRail" tabindex="0">
@@ -647,6 +680,18 @@ $$('.arrows').forEach(a=>{const rail=$('#'+a.dataset.for),[prev,next]=a.querySel
   const step=d=>rail.scrollBy({left:-d*(rail.firstElementChild.offsetWidth+16),behavior:calm?'auto':'smooth'});
   prev.onclick=()=>step(-1);next.onclick=()=>step(1);
   rail.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(1);if(e.key==='ArrowRight')step(-1)})});
+
+// clients rail plays itself: pauses on touch, hover or focus, and off screen
+(function(){const rail=$('#caseRail');if(!rail||calm)return;let on=false,hold=false,t;
+ const next=()=>{if(!on||hold)return;const w=rail.firstElementChild.offsetWidth+16,max=rail.scrollWidth-rail.clientWidth,x=Math.abs(rail.scrollLeft);
+  if(x>=max-8)rail.scrollTo({left:0,behavior:'smooth'});else rail.scrollBy({left:-w,behavior:'smooth'})};
+ const go=()=>{clearInterval(t);t=setInterval(next,3800)};
+ new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on)go();else clearInterval(t)},{threshold:.4}).observe(rail);
+ const stop=()=>{hold=true;clearTimeout(rail._r)},resume=()=>{clearTimeout(rail._r);rail._r=setTimeout(()=>{hold=false;go()},5000)};
+ ['pointerenter','touchstart','focusin'].forEach(e=>rail.addEventListener(e,stop,{passive:true}));
+ ['pointerleave','touchend','focusout'].forEach(e=>rail.addEventListener(e,resume,{passive:true}));
+ document.querySelectorAll('[data-for=caseRail] button').forEach(b=>b.addEventListener('click',()=>{stop();resume()}));
+})();
 
 // package tabs (phones)
 const packs=$$('#packs .pack'),ptabs=$$('#packTabs button');
